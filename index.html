@@ -128,8 +128,8 @@ body>section#demo-logos{display:none!important}
       ['Mark · GENS', 'ניהול פרויקטים', 'assets/demo-screens/mark-gens-dashboard.png', 'https://moreftik-cmyk.github.io/gens-flow-demo/'],
       ['ניר', 'ניהול סלון', 'assets/demo-screens/nir-salon-dashboard.png', 'https://moreftik-cmyk.github.io/nir-salon-demo/'],
       ['שחר נקב', 'ניהול סטודיו', 'assets/demo-screens/shahar-fitness-dashboard.png', 'https://moreftik-cmyk.github.io/shahar-nakav-fitness-demo/'],
-      ['ענת בלייר', 'שיקום ביתי', 'assets/demo-screens/anat-rehab-dashboard.jpg', 'https://moreftik-cmyk.github.io/anat-home-rehab-showcase/'],
-      ['וונדי', 'ניהול משתלה', 'assets/demo-screens/wendy-nursery-dashboard.png', 'https://moreftik-cmyk.github.io/wendy-nursery-showcase/']
+      ['ענת בלייר', 'שיקום ביתי', 'assets/demo-screens/anat-rehab-dashboard-real.jpg', 'https://moreftik-cmyk.github.io/anat-home-rehab-showcase/'],
+      ['וונדי', 'ניהול משתלה', 'assets/demo-screens/wendy-nursery-dashboard-real.jpg', 'https://moreftik-cmyk.github.io/wendy-nursery-showcase/']
     ];
     interfaceTrack.innerHTML = demos.map(([name, type, image, href]) =>
       `<a class="interface-card" href="${href}" target="_blank" rel="noopener" data-real-dashboard="true">
@@ -196,10 +196,53 @@ body>section#demo-logos{display:none!important}
     rehabStory.setAttribute('role', 'link');
     rehabStory.setAttribute('tabindex', '0');
     rehabStory.setAttribute('aria-label', 'פתיחת הדשבורד המקורי של שיקום ביתי');
-    const openRehab = () => window.open('https://moreftik-cmyk.github.io/anat-home-rehab-showcase/', '_blank', 'noopener');
+    const openRehab = () => { window.location.href = 'https://moreftik-cmyk.github.io/anat-home-rehab-showcase/'; };
     rehabStory.addEventListener('click', openRehab);
     rehabStory.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openRehab(); } });
   }
+})();
+</script>
+<style>
+/* Final correction: real full-width dashboard captures and a Griip-like client list. */
+#interface-previews .interface-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;overflow:visible;direction:rtl}
+#interface-previews .interface-card{width:100%;max-width:none;display:block;padding:10px;border-radius:18px}
+#interface-previews .interface-card img{width:100%;height:auto;max-height:360px;aspect-ratio:auto;object-fit:contain;object-position:center;padding:0;background:#f7fafc;border-radius:12px}
+#client-stories .stories-new-track{display:flex;flex-direction:column;gap:10px;overflow:visible;padding:0;direction:rtl}
+#client-stories .story-new-card{display:grid;grid-template-columns:190px minmax(0,1fr);width:100%;min-height:150px;border-radius:10px;box-shadow:none;background:#fff;border:0;border-bottom:1px solid #dfe5eb;cursor:default}
+#client-stories .story-new-card:hover,#client-stories .story-new-card.is-open{border-color:#dfe5eb;box-shadow:none}
+#client-stories .story-new-top{height:150px;background:#f7f8f9}
+#client-stories .story-new-top img{width:100%;height:100%;object-fit:contain;padding:12px;background:#fff}
+#client-stories .story-new-top:after{display:none}
+#client-stories .story-new-body{padding:18px 22px;display:flex;flex-direction:column;justify-content:center}
+#client-stories .story-new-body h3{font-size:21px;margin:4px 0}
+#client-stories .story-new-body p,#client-stories .story-new-meta{display:block!important}
+#client-stories .story-new-body p{font-size:13px;line-height:1.55;margin:0 0 9px}
+#client-stories .story-new-meta{display:flex!important;gap:7px;flex-wrap:wrap}
+#client-stories .story-new-card .story-new-body:after,#client-stories .story-new-card.is-open .story-new-body:after{display:none}
+@media(max-width:700px){
+  #interface-previews .interface-track{grid-template-columns:1fr}
+  #interface-previews .interface-card img{max-height:none}
+  #client-stories .story-new-card{grid-template-columns:110px minmax(0,1fr);min-height:132px}
+  #client-stories .story-new-top{height:132px}
+  #client-stories .story-new-top img{padding:8px}
+  #client-stories .story-new-body{padding:12px 14px}
+  #client-stories .story-new-body h3{font-size:17px}
+  #client-stories .story-new-body p{font-size:11px}
+}
+</style>
+<script>
+/* Stop the legacy bubble toggle from changing the final client-list layout. */
+(() => {
+  const stories = document.querySelector('#client-stories');
+  if (!stories) return;
+  stories.addEventListener('click', event => {
+    const card = event.target.closest('.story-new-card');
+    if (!card) return;
+    event.stopImmediatePropagation();
+    if (card.innerText.includes('Anat Blair')) {
+      window.location.href = 'https://moreftik-cmyk.github.io/anat-home-rehab-showcase/';
+    }
+  }, true);
 })();
 </script>
 </body>
