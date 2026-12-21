@@ -128,8 +128,8 @@ body>section#demo-logos{display:none!important}
       ['Mark · GENS', 'ניהול פרויקטים', 'assets/demo-screens/mark-gens-dashboard.png', 'https://moreftik-cmyk.github.io/gens-flow-demo/'],
       ['ניר', 'ניהול סלון', 'assets/demo-screens/nir-salon-dashboard.png', 'https://moreftik-cmyk.github.io/nir-salon-demo/'],
       ['שחר נקב', 'ניהול סטודיו', 'assets/demo-screens/shahar-fitness-dashboard.png', 'https://moreftik-cmyk.github.io/shahar-nakav-fitness-demo/'],
-      ['ענת בלייר', 'שיקום ביתי', 'assets/demo-screens/anat-rehab-dashboard-real.jpg', 'https://moreftik-cmyk.github.io/anat-home-rehab-showcase/'],
-      ['וונדי', 'ניהול משתלה', 'assets/demo-screens/wendy-nursery-dashboard-real.jpg', 'https://moreftik-cmyk.github.io/wendy-nursery-showcase/']
+      ['ענת בלייר', 'שיקום ביתי', 'assets/demo-screens/anat-rehab-dashboard-real.jpg', 'https://anat-home-rehab.orma-ai.com/'],
+      ['וונדי', 'ניהול משתלה', 'assets/demo-screens/wendy-nursery-dashboard-real.jpg', 'https://wendy.orma-ai.com/']
     ];
     interfaceTrack.innerHTML = demos.map(([name, type, image, href]) =>
       `<a class="interface-card" href="${href}" target="_blank" rel="noopener" data-real-dashboard="true">
@@ -196,7 +196,7 @@ body>section#demo-logos{display:none!important}
     rehabStory.setAttribute('role', 'link');
     rehabStory.setAttribute('tabindex', '0');
     rehabStory.setAttribute('aria-label', 'פתיחת הדשבורד המקורי של שיקום ביתי');
-    const openRehab = () => { window.location.href = 'https://moreftik-cmyk.github.io/anat-home-rehab-showcase/'; };
+    const openRehab = () => { window.location.href = 'https://anat-home-rehab.orma-ai.com/'; };
     rehabStory.addEventListener('click', openRehab);
     rehabStory.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openRehab(); } });
   }
@@ -230,20 +230,30 @@ body>section#demo-logos{display:none!important}
   #client-stories .story-new-body p{font-size:11px}
 }
 </style>
-<script>
-/* Stop the legacy bubble toggle from changing the final client-list layout. */
-(() => {
-  const stories = document.querySelector('#client-stories');
-  if (!stories) return;
-  stories.addEventListener('click', event => {
-    const card = event.target.closest('.story-new-card');
-    if (!card) return;
-    event.stopImmediatePropagation();
-    if (card.innerText.includes('Anat Blair')) {
-      window.location.href = 'https://moreftik-cmyk.github.io/anat-home-rehab-showcase/';
-    }
-  }, true);
-})();
-</script>
+<!-- The original click-to-expand handler above remains active for the restored client list. -->
+<style>
+/* Restore the earlier compact showcase layout while keeping the real dashboard captures. */
+#interface-previews .interface-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;overflow:visible;padding:10px 0 0;direction:rtl}
+#interface-previews .interface-card{min-width:0;width:100%;padding:10px;border-radius:22px;display:flex;flex-direction:column}
+#interface-previews .interface-card img{width:100%;height:auto;aspect-ratio:1/1;max-height:none;object-fit:contain;object-position:center;border-radius:15px;background:#edf3f7;padding:8px}
+#interface-previews .interface-card h3{font-size:17px;line-height:1.35;margin:13px 8px 4px}
+#interface-previews .interface-card p{font-size:13px;line-height:1.5;margin:0 8px}
+#interface-previews .interface-card .view-tag{margin-top:auto;padding-top:8px}
+#client-stories .stories-new-track{display:grid;gap:14px;overflow:visible;padding:0;direction:rtl;max-width:900px;margin:0 auto}
+#client-stories .story-new-card{display:block;width:100%;max-width:none;min-height:0;border-radius:14px;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+#client-stories .story-new-card:hover,#client-stories .story-new-card.is-open{border-color:#9bded8;box-shadow:0 16px 38px #294a7818}
+#client-stories .story-new-top{height:142px;min-height:0}
+#client-stories .story-new-top img{object-fit:contain;padding:10px;background:#f5f8fa}
+#client-stories .story-new-body{padding:12px 18px 14px;display:block}
+#client-stories .story-new-body h3{font-size:21px;margin:3px 0}
+#client-stories .story-new-body p,#client-stories .story-new-meta{display:none}
+#client-stories .story-new-card.is-open .story-new-body{padding:18px 20px 20px;background:#f7fbfc;border-top:1px solid #dfe8f1}
+#client-stories .story-new-card.is-open .story-new-body p{display:block;font-size:14px;line-height:1.7;max-width:760px;margin:7px 0 13px}
+#client-stories .story-new-card.is-open .story-new-meta{display:flex;gap:7px;flex-wrap:wrap}
+#client-stories .story-new-card .story-new-body:after{content:'לחצי להצגת פרטי המערכת ↓';display:block;color:#168f89;font-size:11px;font-weight:800;margin-top:3px}
+#client-stories .story-new-card.is-open .story-new-body:after{content:'לחצי לסגירת הפרטים ↑'}
+@media(max-width:900px){#interface-previews .interface-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#interface-previews .interface-track{grid-template-columns:1fr 1fr;gap:10px}#interface-previews .interface-card{padding:7px}#interface-previews .interface-card h3{font-size:14px;margin:9px 5px 3px}#interface-previews .interface-card p{font-size:11px;margin:0 5px}#client-stories .story-new-top{height:130px}#client-stories .story-new-body{padding:12px 14px}#client-stories .story-new-body h3{font-size:17px}}
+</style>
 </body>
 </html>
