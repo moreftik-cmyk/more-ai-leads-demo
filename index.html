@@ -18,6 +18,7 @@
 .screens-section,.showcase{display:none!important}
 .stories-section{background:#f4f8fc;padding:84px 0;overflow:hidden}.stories-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}.stories-head .section-head{text-align:right;margin:0;max-width:680px}.stories-head .section-head h2{margin-bottom:10px}.stories-count{color:#7a8aa3;font:700 13px Rubik;white-space:nowrap}.stories-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:5px 3px 22px;scrollbar-width:none;direction:rtl}.stories-track::-webkit-scrollbar{display:none}.story-card{flex:0 0 min(520px,82vw);scroll-snap-align:start;background:#fff;border:1px solid #dfe8f1;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px #294a7814;direction:rtl}.story-visual{height:300px;background:#edf3f8;overflow:hidden;position:relative}.story-visual img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}.story-visual:after{content:'לצפייה בלבד';position:absolute;top:15px;right:15px;background:#ffffffdf;color:#294a78;border:1px solid #d7e3ef;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700}.story-copy{padding:18px 20px 21px}.story-index{color:#19a79f;font:800 12px Rubik;letter-spacing:.04em}.story-copy h3{font:800 24px Rubik;margin:7px 0 5px;color:#213b63}.story-copy p{color:#687991;margin:0}.story-card.anat .story-visual{padding:18px;background:linear-gradient(145deg,#edf5fb,#e1f4f1);display:grid;place-items:center}.anat-preview{width:86%;height:84%;border-radius:16px;background:#fff;box-shadow:0 12px 30px #294a7820;padding:16px;color:#294a78}.anat-preview strong{font:800 18px Rubik}.anat-preview .anat-bars{display:grid;gap:10px;margin-top:18px}.anat-preview i{display:block;height:11px;border-radius:8px;background:linear-gradient(90deg,#7adbd4,#ece8ff)}.anat-preview i:nth-child(2){width:72%}.anat-preview i:nth-child(3){width:54%}.story-controls{display:flex;justify-content:center;gap:9px}.story-controls .carousel-btn{background:#fff}.stories-note{color:#7a8aa3;font-size:12px;text-align:center;margin:15px 0 0}.showcase{background:#edf4fa}
 @media(max-width:700px){.stories-section{padding:62px 0}.stories-head{display:block}.stories-head .section-head{margin-bottom:10px}.story-card{flex-basis:86vw}.story-visual{height:230px}}
+.story-screen-bubble{margin:-28px 16px 0;padding:12px 12px 10px;background:#fff;border:1px solid #dfe8f1;border-radius:22px;position:relative;z-index:2;box-shadow:0 12px 28px #294a7818;overflow:hidden}.story-screen-bubble-label{display:flex;align-items:center;justify-content:space-between;color:#294a78;font:800 13px Rubik;margin:0 4px 9px}.story-screen-bubble-label span{color:#7a8aa3;font:500 11px Heebo}.story-screen-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 3px 4px;scrollbar-width:none}.story-screen-track::-webkit-scrollbar{display:none}.story-screen-link{flex:0 0 145px;scroll-snap-align:start;text-decoration:none;color:inherit}.story-screen-thumb{height:92px;border:1px solid #e6ebf2;border-radius:11px;overflow:hidden;background:#f4f7fb;pointer-events:none}.story-screen-thumb .screen-ui{height:100%;grid-template-columns:24px 1fr;border:0;border-radius:0}.story-screen-thumb .screen-side{padding:7px 4px;gap:5px}.story-screen-thumb .screen-side i{height:3px}.story-screen-thumb .screen-side i:first-child{width:14px;margin-bottom:4px}.story-screen-thumb .screen-main{padding:7px}.story-screen-thumb .screen-ui-top{margin-bottom:5px}.story-screen-thumb .screen-ui-title{font-size:6px}.story-screen-thumb .screen-ui-chip{font-size:4px;padding:2px 3px}.story-screen-thumb .screen-kpis{gap:3px}.story-screen-thumb .screen-kpi{padding:3px}.story-screen-thumb .screen-kpi small{font-size:4px}.story-screen-thumb .screen-kpi b{font-size:8px}.story-screen-thumb .screen-panels{gap:3px;margin-top:4px}.story-screen-thumb .screen-panel{padding:4px}.story-screen-thumb .screen-panel h5{font-size:5px;margin-bottom:4px}.story-screen-thumb .screen-row{gap:3px;margin:3px 0}.story-screen-thumb .screen-dot{width:6px;height:6px}.story-screen-thumb .screen-row span{height:3px}.story-screen-thumb .screen-bars{height:25px;gap:2px}.story-screen-link strong{display:block;color:#294a78;font:700 11px Heebo;margin:5px 3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.story-screen-link:focus-visible{outline:3px solid #19b7ae;border-radius:12px}.story-screen-link:hover .story-screen-thumb{border-color:#19b7ae;transform:translateY(-2px);transition:.2s}
 </style>
 </head>
 <body>
@@ -37,7 +38,32 @@ const screenTrack=document.querySelector('#screenTrack');
 if(screenTrack){document.querySelector('#screenNext').addEventListener('click',()=>screenTrack.scrollBy({left:-438,behavior:'smooth'}));document.querySelector('#screenPrev').addEventListener('click',()=>screenTrack.scrollBy({left:438,behavior:'smooth'}));}
 const storiesTrack=document.querySelector('#storiesTrack');
 if(storiesTrack){document.querySelector('#storyNext').addEventListener('click',()=>storiesTrack.scrollBy({left:-540,behavior:'smooth'}));document.querySelector('#storyPrev').addEventListener('click',()=>storiesTrack.scrollBy({left:540,behavior:'smooth'}));}
-document.querySelectorAll('.nav-links a[href="#examples"],.nav-links a[href="#screens"]').forEach(link=>link.remove());
+document.querySelectorAll('.nav-links a[href="#screens"]').forEach(link=>link.remove());
+const legacyShowcase=document.querySelector('.showcase');
+const storiesSection=document.querySelector('.stories-section');
+if(legacyShowcase)legacyShowcase.id='legacy-examples';
+if(storiesSection){
+  storiesSection.id='examples';
+  const demoLinks=['https://moreftik-cmyk.github.io/gens-flow-demo/','https://moreftik-cmyk.github.io/wendy-nursery-showcase/','https://moreftik-cmyk.github.io/anat-home-rehab-showcase/'];
+  const screenTemplates=[...document.querySelectorAll('.screen-carousel .screen-card')];
+  document.querySelectorAll('.story-card').forEach((story,storyIndex)=>{
+    const visual=story.querySelector('.story-visual');
+    if(!visual||!screenTemplates.length)return;
+    const bubble=document.createElement('div');
+    bubble.className='story-screen-bubble';
+    bubble.innerHTML='<div class="story-screen-bubble-label">מסכי המערכת <span>הזיזי לצדדים · לחיצה פותחת את הדמו</span></div><div class="story-screen-track"></div>';
+    const track=bubble.querySelector('.story-screen-track');
+    const target=demoLinks[storyIndex===0?0:storyIndex===1?1:storyIndex===7?2:0];
+    screenTemplates.forEach((template,index)=>{
+      const link=document.createElement('a');
+      link.className='story-screen-link';link.href=target;link.target='_blank';link.rel='noopener';
+      const thumb=document.createElement('div');thumb.className='story-screen-thumb';thumb.appendChild(template.querySelector('.screen-ui').cloneNode(true));
+      const label=document.createElement('strong');label.textContent=template.querySelector('h3')?.textContent||('מסך '+(index+1));
+      link.append(thumb,label);track.appendChild(link);
+    });
+    visual.insertAdjacentElement('afterend',bubble);
+  });
+}
 </script>
 </body>
 </html>
