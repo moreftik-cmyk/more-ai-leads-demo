@@ -147,7 +147,7 @@ body>section#demo-logos{display:none!important}
         const item = document.createElement('div');
         item.className = anchor.className;
         item.innerHTML = anchor.innerHTML;
-        item.setAttribute('aria-label', anchor.textContent.trim());
+        item.setAttribute('aria-label', anchor.innerText.trim());
         anchor.replaceWith(item);
       });
       track.insertAdjacentHTML('beforeend', track.innerHTML);
@@ -158,11 +158,6 @@ body>section#demo-logos{display:none!important}
   if (stories) {
     stories.setAttribute('data-story-layout', 'click-to-expand-list');
     stories.querySelectorAll('.story-new-card').forEach((card, index) => {
-      const storyIndex = card.querySelector('.story-new-index');
-      if (storyIndex) {
-        const category = storyIndex.textContent.split('·').slice(1).join('·').trim();
-        storyIndex.textContent = `${index + 1}. ${category}`;
-      }
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
       card.setAttribute('aria-expanded', 'false');
@@ -249,53 +244,6 @@ body>section#demo-logos{display:none!important}
 #client-stories .story-new-card.is-open .story-new-body:after{content:'לחצי לסגירת הפרטים ↑'}
 @media(max-width:900px){#interface-previews .interface-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#interface-previews .interface-track{grid-template-columns:1fr 1fr;gap:10px}#interface-previews .interface-card{padding:7px}#interface-previews .interface-card h3{font-size:14px;margin:9px 5px 3px}#interface-previews .interface-card p{font-size:11px;margin:0 5px}#client-stories .story-new-top{height:130px}#client-stories .story-new-body{padding:12px 14px}#client-stories .story-new-body h3{font-size:17px}}
-</style>
-<style>
-/* Final requested Stories presentation: a numbered, quiet accordion list. */
-#client-stories{padding:68px 0 78px;background:#fff}
-#client-stories .stories-new-head{display:block;max-width:900px;margin:0 auto 24px;text-align:right}
-#client-stories .stories-new-head .section-head{max-width:none;text-align:right;margin:0}
-#client-stories .stories-new-head .section-head h2{font-size:30px;margin:7px 0 4px}
-#client-stories .stories-new-head .section-head p{font-size:15px}
-#client-stories .stories-count{display:none}
-#client-stories .stories-new-track{display:flex;flex-direction:column;gap:0;max-width:900px;margin:0 auto;border-top:1px solid #dfe5eb;direction:rtl}
-#client-stories .story-new-card{display:grid;grid-template-columns:1fr 54px;min-height:0;border:0;border-bottom:1px solid #dfe5eb;border-radius:0;box-shadow:none;background:#fff;cursor:pointer;transition:background .2s}
-#client-stories .story-new-card:hover,#client-stories .story-new-card.is-open{border-color:#dfe5eb;box-shadow:none;background:#f8fbfc}
-#client-stories .story-new-top{grid-column:2;grid-row:1 / span 2;width:42px;height:42px;margin:17px 0 0 12px;border-radius:50%;background:#e6f7f4;display:grid;place-items:center;overflow:hidden}
-#client-stories .story-new-top img{width:100%;height:100%;object-fit:contain;padding:7px;background:transparent}
-#client-stories .story-new-body{grid-column:1;grid-row:1 / span 2;padding:16px 0 16px 8px;display:block}
-#client-stories .story-new-index{font-size:13px;color:#16978f;font-weight:800;letter-spacing:0}
-#client-stories .story-new-body h3{font-size:19px;color:#16243f;margin:2px 0 0}
-#client-stories .story-new-body p,#client-stories .story-new-meta{display:none!important}
-#client-stories .story-new-card .story-new-body:after{content:'לחצי להצגת מה שבנינו ↓';display:block;color:#168f89;font-size:12px;font-weight:700;margin-top:3px}
-#client-stories .story-new-card.is-open .story-new-body{padding-bottom:20px}
-#client-stories .story-new-card.is-open .story-new-body p{display:block!important;font-size:14px;line-height:1.75;color:#687991;margin:8px 0 12px;max-width:760px}
-#client-stories .story-new-card.is-open .story-new-meta{display:flex!important;gap:7px;flex-wrap:wrap}
-#client-stories .story-new-card.is-open .story-new-body:after{content:'לחצי לסגירת הפרטים ↑'}
-@media(max-width:560px){#client-stories{padding:52px 0 62px}#client-stories .stories-new-head .section-head h2{font-size:25px}#client-stories .stories-new-head .section-head p{font-size:14px}#client-stories .story-new-top{width:36px;height:36px;margin-top:15px;margin-left:10px}#client-stories .story-new-card{grid-template-columns:1fr 46px}#client-stories .story-new-body{padding:14px 0 14px 4px}#client-stories .story-new-body h3{font-size:17px}#client-stories .story-new-index{font-size:12px}#client-stories .story-new-card.is-open .story-new-body p{font-size:13px}}
-</style>
-<style id="final-compact-client-list">
-/* Final override: compact numbered rows; prevents legacy card rules from creating empty vertical panels. */
-#client-stories .stories-new-track{display:flex!important;flex-direction:column!important;gap:0!important;max-width:900px!important;margin:0 auto!important;overflow:visible!important}
-#client-stories .story-new-card{display:grid!important;grid-template-columns:minmax(0,1fr) 58px!important;grid-template-rows:auto!important;width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid #dfe5eb!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;align-items:start!important}
-#client-stories .story-new-top{grid-column:2!important;grid-row:1!important;width:42px!important;height:42px!important;min-height:42px!important;margin:16px 0 0 12px!important;padding:0!important;border-radius:50%!important;background:#e6f7f4!important;overflow:hidden!important}
-#client-stories .story-new-top img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;padding:7px!important;background:transparent!important}
-#client-stories .story-new-body{grid-column:1!important;grid-row:1!important;min-height:0!important;height:auto!important;padding:13px 0 13px 8px!important;display:block!important}
-#client-stories .story-new-index{font-size:12px!important;line-height:1.35!important}
-#client-stories .story-new-body h3{font-size:18px!important;line-height:1.3!important;margin:2px 0!important}
-#client-stories .story-new-body p,#client-stories .story-new-meta{display:none!important}
-#client-stories .story-new-card .story-new-body:after{content:'לחצי להצגת מה שבנינו ↓'!important;display:block!important;font-size:11px!important;line-height:1.3!important;margin-top:3px!important}
-#client-stories .story-new-card.is-open .story-new-body{padding-bottom:17px!important}
-#client-stories .story-new-card.is-open .story-new-body p{display:block!important;font-size:13px!important;line-height:1.6!important;margin:7px 0 10px!important}
-#client-stories .story-new-card.is-open .story-new-meta{display:flex!important;gap:6px!important;flex-wrap:wrap!important}
-#client-stories .story-new-card.is-open .story-new-body:after{content:'לחצי לסגירת הפרטים ↑'!important}
-#interface-previews .interface-card{cursor:pointer!important;pointer-events:auto!important}
-@media(max-width:560px){
-  #client-stories .story-new-card{grid-template-columns:minmax(0,1fr) 46px!important}
-  #client-stories .story-new-top{width:36px!important;height:36px!important;min-height:36px!important;margin:14px 0 0 10px!important}
-  #client-stories .story-new-body{padding:11px 0 11px 4px!important}
-  #client-stories .story-new-body h3{font-size:16px!important}
-}
 </style>
 </body>
 </html>
