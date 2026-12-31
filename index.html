@@ -19,6 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Rubik:wght@400;500;700&display=swap">
+<script>
+// opening or refreshing the page always starts at the first screen; section names never stay in the address
+{const clean=()=>{try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}};
+try{const n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='back_forward')history.scrollRestoration='manual'}catch{}
+clean();addEventListener('hashchange',clean)}
+</script>
 <style>
 :root{color-scheme:light;--plum:#241630;--plum2:#382548;--orange:#ff4f21;--lilac:#d6cbff;--cream:#fbf8f1;--white:#fff;--soft:#5b4d68}
 *{box-sizing:border-box;min-width:0}
